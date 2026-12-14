@@ -12,9 +12,6 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         SmartDashboard.putData("Spindexer", spindexer);
-
-        initDashboard();
-        initBindings();
     }
 
     @Override
