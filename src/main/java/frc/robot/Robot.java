@@ -5,8 +5,17 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class Robot extends TimedRobot {
+    private final SpindexerSubsystem spindexer = new SpindexerSubsystem();
+
+    public Robot() {
+        SmartDashboard.putData("Spindexer", spindexer);
+
+        initDashboard();
+        initBindings();
+    }
 
     @Override
     public void robotInit() {}
