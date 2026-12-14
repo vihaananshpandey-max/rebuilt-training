@@ -15,26 +15,29 @@ public class SpindexerSubsystem extends SubsystemBase {
     /**
      * Sets motor speed
      *
-     * @param speed (frac) Sets the max speed to
+     * @param speed (frac) Sets the max speed to inserted value
      */
     public void moveMotorSpeed(double speed) {
         motor.set(speed);
     }
 
+    /** Starts the motor at the configured speed. */
     public void start() {
         moveMotorSpeed(SpindexerConfig.MOTOR_SPEED);
     }
 
+    /** Stops the motor. */
     public void stop() {
         moveMotorSpeed(0);
     }
 
+    /** displays motor speed */
     public double getMotorSpeed() {
 
         return motor.get();
     }
 
-    /** */
+    /** Initializes the sendable properties for the motor. */
     public void initSendable(SendableBuilder builder) {
         builder.addDoubleProperty("motor speed (frac)", this::getMotorSpeed, this::moveMotorSpeed);
     }
